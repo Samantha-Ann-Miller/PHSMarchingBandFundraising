@@ -1,0 +1,249 @@
+import { useState, useEffect } from 'react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Music,
+  DollarSign,
+  User,
+  Heart,
+  Trophy,
+  Megaphone,
+  Palette,
+  CheckCircle,
+} from 'lucide-react';
+
+const App = () => {
+  // Define state for the fundraising goal and current amount.
+  const [goalAmount, setGoalAmount] = useState(15000);
+  const [currentAmount, setCurrentAmount] = useState(1245);
+  const [isAboutExpanded, setIsAboutExpanded] = useState(false);
+  const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
+  const [isSimulatedDonationModalOpen, setIsSimulatedDonationModalOpen] = useState(false);
+  const [showSimulatedMessage, setShowSimulatedMessage] = useState(false);
+
+  // Function to simulate a donation
+  const simulateDonation = (amount) => {
+    setCurrentAmount(prevAmount => prevAmount + amount);
+    setShowSimulatedMessage(true);
+    setTimeout(() => {
+      setShowSimulatedMessage(false);
+    }, 3000);
+  };
+
+  // Calculate the percentage of the goal reached
+  const progressPercentage = (currentAmount / goalAmount) * 100;
+  const clampedProgress = Math.min(progressPercentage, 100);
+
+  // Simple data for the hero section, could be populated from an API later
+  const heroData = {
+    title: 'Marching Towards Greatness',
+    subtitle: 'Support the Perryville High School Marching Band!',
+    buttonText: 'Donate Now',
+  };
+
+  // Data for the "About Us" section
+  const aboutData = {
+    title: 'About the Perryville Marching Pirates',
+    shortText: 'The Perryville High School Marching Pirates are a dedicated group of students committed to musical excellence and dazzling performances. We perform at all PHS football games, parades, and regional competitions, bringing our passion for music and showmanship to the community.',
+    longText: 'This year, we are fundraising to replace our aging percussion equipment, purchase new uniforms, and cover travel costs for our upcoming state championship competition. Your support is crucial to help us continue our tradition of excellence and provide our students with the best possible experience. Every donation, no matter the size, makes a significant impact on our program and the lives of our talented students. Join us on our journey to success!'
+  };
+
+  // Data for the 'Why Donate' section
+  const whyDonateData = [
+    {
+      icon: <Trophy size={48} className="text-blue-600 mb-4" />,
+      title: 'Competition Success',
+      description: 'Your donations help us cover travel, lodging, and entry fees for prestigious state competitions.',
+    },
+    {
+      icon: <Palette size={48} className="text-blue-600 mb-4" />,
+      title: 'New Uniforms',
+      description: 'Outdated uniforms are a challenge. Your support provides new, professional gear for all members.',
+    },
+    {
+      icon: <Heart size={48} className="text-blue-600 mb-4" />,
+      title: 'Supporting Our Students',
+      description: 'You are investing in the passion, dedication, and teamwork of our young musicians and performers.',
+    },
+    {
+      icon: <Music size={48} className="text-blue-600 mb-4" />,
+      title: 'Equipment & Instruments',
+      description: 'Funding is crucial for maintaining and replacing aging instruments and essential equipment.',
+    },
+  ];
+
+  return (
+    <div className="font-[Inter] bg-slate-50 min-h-screen text-slate-800">
+      {/* Header/Hero Section */}
+      <header
+        className="relative h-96 lg:h-[500px] flex items-center justify-center text-center text-white bg-cover bg-center overflow-hidden"
+        style={{
+          backgroundImage: `url(https://placehold.co/1920x500/0b1c34/ffffff?text=PERRYVILLE+HIGH+SCHOOL+MARCHING+BAND)`,
+        }}
+      >
+        <div className="absolute inset-0 bg-slate-900 opacity-70"></div>
+        <div className="relative z-10 p-6 md:p-8">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-4 leading-tight drop-shadow-lg">
+            {heroData.title}
+          </h1>
+          <p className="text-lg sm:text-xl lg:text-2xl font-light drop-shadow-md">
+            {heroData.subtitle}
+          </p>
+          <button
+            onClick={() => setIsDonationModalOpen(true)}
+            className="mt-8 px-8 py-4 bg-yellow-400 text-slate-900 rounded-full font-bold text-lg shadow-lg hover:bg-yellow-300 transition-colors duration-300 transform hover:scale-105"
+          >
+            {heroData.buttonText}
+          </button>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-12 md:py-16">
+
+        {/* Goal Progress Section */}
+        <section className="bg-white rounded-3xl shadow-xl p-8 lg:p-12 mb-12 transform -translate-y-16 lg:-translate-y-24">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 text-blue-800">
+            Our Fundraising Goal
+          </h2>
+          <div className="relative pt-1">
+            <div className="flex mb-2 items-center justify-between font-bold">
+              <div className="text-blue-600">
+                <span className="text-lg md:text-2xl">${currentAmount.toLocaleString()}</span>
+              </div>
+              <div className="text-slate-500">
+                <span className="text-md md:text-xl">${goalAmount.toLocaleString()}</span>
+              </div>
+            </div>
+            <div className="flex h-4 overflow-hidden text-xs rounded-full bg-slate-200 shadow-inner">
+              <div
+                style={{ width: `${clampedProgress}%` }}
+                className="flex flex-col justify-center text-white shadow-none whitespace-nowrap bg-gradient-to-r from-blue-500 to-blue-700 transition-width duration-700 ease-out"
+              ></div>
+            </div>
+            <p className="text-center text-sm text-slate-500 mt-4 font-medium">
+              We've reached {clampedProgress.toFixed(1)}% of our goal!
+            </p>
+          </div>
+
+          {/* Donation Simulation Controls */}
+          <div className="mt-8 text-center">
+            <h3 className="text-lg font-bold mb-4 text-slate-700">Simulate a Donation:</h3>
+            <div className="flex flex-wrap justify-center gap-4">
+              {[10, 25, 50].map(amount => (
+                <button
+                  key={amount}
+                  onClick={() => simulateDonation(amount)}
+                  className="px-6 py-3 rounded-full bg-slate-100 text-slate-600 border border-slate-300 font-semibold hover:bg-blue-100 hover:text-blue-700 transition-colors duration-300"
+                >
+                  +${amount}
+                </button>
+              ))}
+            </div>
+            {showSimulatedMessage && (
+              <p className="mt-4 text-green-600 font-semibold flex items-center justify-center animate-fade-in-down">
+                <CheckCircle size={20} className="mr-2" /> Thank you for your simulated donation!
+              </p>
+            )}
+            <p className="text-sm text-slate-400 mt-2">
+              (This is a simulated feature for demonstration purposes.)
+            </p>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <section className="bg-white rounded-3xl shadow-xl p-8 lg:p-12 mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-6 text-blue-800">
+            {aboutData.title}
+          </h2>
+          <div className="md:grid md:grid-cols-2 md:gap-8 lg:gap-12 items-center">
+            <div className="mb-6 md:mb-0">
+              <img
+                src="https://placehold.co/600x400/1e40af/ffffff?text=BAND+IMAGE"
+                alt="Perryville High School Marching Band"
+                className="rounded-2xl shadow-lg w-full h-auto object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-lg text-slate-700 leading-relaxed">
+                {isAboutExpanded ? aboutData.longText : aboutData.shortText}
+              </p>
+              <button
+                onClick={() => setIsAboutExpanded(!isAboutExpanded)}
+                className="flex items-center text-blue-600 font-semibold mt-4 hover:underline"
+              >
+                {isAboutExpanded ? 'Show Less' : 'Read More'}
+                {isAboutExpanded ? <ChevronUp size={16} className="ml-2" /> : <ChevronDown size={16} className="ml-2" />}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Why Donate Section */}
+        <section className="bg-slate-100 rounded-3xl p-8 lg:p-12 mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-blue-800">
+            Why Your Donation Matters
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {whyDonateData.map((item, index) => (
+              <div key={index} className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow-md transform transition-transform duration-300 hover:scale-105">
+                {item.icon}
+                <h3 className="text-xl font-bold text-slate-800 mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-600">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Call to Action Section */}
+        <section className="bg-blue-800 text-white rounded-3xl p-10 lg:p-16 text-center shadow-2xl">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Join the Marching Band Family
+          </h2>
+          <p className="text-lg md:text-xl font-light mb-8">
+            Your support fuels our students' passion and helps us create unforgettable performances.
+          </p>
+          <button
+            onClick={() => setIsDonationModalOpen(true)}
+            className="px-10 py-5 bg-yellow-400 text-slate-900 rounded-full font-bold text-xl shadow-lg hover:bg-yellow-300 transition-colors duration-300 transform hover:scale-105"
+          >
+            Donate Today!
+          </button>
+        </section>
+
+        {/* Donation Modal */}
+        {isDonationModalOpen && (
+          <div className="fixed inset-0 bg-slate-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-lg w-full text-center relative animate-fade-in-up">
+              <h3 className="text-2xl font-bold text-blue-800 mb-4">Thank You for Your Interest!</h3>
+              <p className="text-slate-700 mb-6">
+                This is a placeholder for a donation form. To make a real donation, you would typically integrate a payment gateway like Stripe, PayPal, or a school-provided donation portal here.
+              </p>
+              <p className="text-slate-500 mb-6 text-sm">
+                For now, please contact the Perryville High School administration or band director for information on how to donate.
+              </p>
+              <button
+                onClick={() => setIsDonationModalOpen(false)}
+                className="px-6 py-3 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition-colors duration-300"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-300 text-center py-8 px-4 mt-12">
+        <div className="container mx-auto">
+          <p className="text-sm">&copy; 2025 Perryville High School Marching Band. All Rights Reserved.</p>
+          <p className="text-xs mt-2">
+            Website created by Gemini AI for demonstration purposes.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
